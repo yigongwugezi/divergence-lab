@@ -33,7 +33,7 @@
   },
   "real_cli_component_flow": "passed on candidate6 start/legacy continue/save/resume; usage unknown",
   "local_replay": "candidate13 runtime replay passed; candidate16 runtime script byte-identical; reused component evidence, no new model calls",
-  "license": "not_provided",
+  "license": "MIT",
   "files": {
     ".agents/skills/divergence-lab-unified/.gitignore": "14188a31de4a645fd035797f1b2e904c60b2f1428ae555ed2a281e2431b3f2d6",
     ".agents/skills/divergence-lab-unified/SKILL.md": "99350ca2379561c1b13ba697262d9275d7f182ff90e05c4586d1bff2f0e4e226",

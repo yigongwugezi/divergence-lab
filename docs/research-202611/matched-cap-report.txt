@@ -1,0 +1,62 @@
+Matched-cap strong-history baseline W — direct C/W development comparison, 2026-11-12
+
+DESIGN: all 24 fresh-module-confirmation tasks reused, including F07. The earlier C/M/S/V main comparison remains inconclusive and its F07 review remains untouched. C shared P0, P1, P2 and D selections are exact read-only reuse. W P1 uses the exact saved wide generic template (cap6) only when P0 has exactly3 outputs, otherwise the exact generic CONTINUE template (cap3); W P2 always uses CONTINUE cap3 with complete indexed P0+W P1 history. One unchanged D selection per W pool. Two new reverse, anonymous C/W common reviews per task, with no selected IDs shown. This is a development comparison, not a new-task confirmation.
+
+MAIN DECISION: FAIL. The six all-required frozen criteria are listed below.
+
+COHORT TASK MEANS (two reverse reviews averaged within each task):
+arm  raw  valid_raw  full_valid_fraction  full_mech  full_best  delivered  selected_valid  selected_mech  selected_valid_fraction  first_grade  first_invalid  serious  selected_best  empty  failed_select  tokens/task
+C    6.333  5.417      0.855                3.833      3.750       2.667      2.333           2.333          0.875                    3.750       0.042          0.000    3.750          0      0              57783
+W    4.333  3.646      0.841                3.625      3.708       2.667      2.333           2.333          0.875                    3.521       0.083          0.042    3.667          0      0              54357
+
+FROZEN GATE:
+full_mechanisms: FAIL; C=3.8333333333333335; W=3.625
+selected_mechanisms: PASS; C=2.3333333333333335; W=2.3333333333333335
+first_grade: PASS; C=3.75; W=3.5208333333333335
+first_invalid: PASS; C=0.041666666666666664; W=0.08333333333333333
+selected_serious: PASS; C=0; W=0.041666666666666664
+full_known_tokens: PASS; C=1386799; W=1304573
+
+C/W full-pool valid-mechanism ratio 1.057; frozen minimum 1.100. Complete known-token ratio 1.063; maximum 1.100. Both arms have no unknown usage.
+Delivery/first-quality/invalid/serious/cost Pareto relation: tradeoff_or_tie.
+Paired task bootstrap 95% intervals are descriptive and resample 24 tasks, not review votes:
+C-W full_mechanisms: 0.208, interval [-0.062,0.479], C higher/tie/W higher 8/13/3 tasks
+C-W selected_mechanisms: 0.000, interval [-0.125,0.125], C higher/tie/W higher 1/22/1 tasks
+C-W first_grade: 0.229, interval [0.062,0.458], C higher/tie/W higher 5/19/0 tasks
+C-W first_invalid: -0.042, interval [-0.125,0.000], C higher/tie/W higher 0/23/1 tasks
+C-W selected_serious: -0.042, interval [-0.125,0.000], C higher/tie/W higher 0/23/1 tasks
+C-W full_known_tokens: 3426.083, interval [2907.417,4006.125], C higher/tie/W higher 24/0/0 tasks
+
+SOURCE AND CATEGORY STRATA (C/W full mechanisms; selected mechanisms; first grade):
+creative n=2: 5.000/5.000; 3.000/3.000; 4.000/4.000
+engineering n=4: 5.000/4.250; 3.000/2.750; 3.750/3.250
+macgyver n=12: 2.125/1.958; 1.667/1.750; 3.583/3.375
+service n=2: 6.500/6.500; 3.000/3.000; 4.000/4.000
+teaching n=4: 5.875/5.875; 3.000/3.000; 4.000/3.750
+application n=12: 5.542/5.292; 3.000/2.917; 3.917/3.667
+public_macgyver n=12: 2.125/1.958; 1.667/1.750; 3.583/3.375
+
+UP-TO-k CAPACITY (each task draws min(k,n) distinct content IDs; invalids retained; this is not a strict equal-size comparison):
+up-to-1: random C/W 0.847/0.823; oracle C/W 0.958/0.958; pools with n>=k C/W 24/24
+up-to-2: random C/W 1.548/1.600; oracle C/W 1.812/1.792; pools with n>=k C/W 24/23
+up-to-3: random C/W 2.145/2.271; oracle C/W 2.438/2.417; pools with n>=k C/W 23/20
+up-to-4: random C/W 2.633/2.882; oracle C/W 3.021/2.958; pools with n>=k C/W 21/18
+up-to-5: random C/W 3.026/3.190; oracle C/W 3.458/3.250; pools with n>=k C/W 20/8
+up-to-6: random C/W 3.358/3.470; oracle C/W 3.667/3.500; pools with n>=k C/W 18/7
+
+PAIRED EXACT-k SUBSETS (both C and W pools on same task have n>=k; descriptive and never replaces main24):
+k1 paired n=24: random C/W 0.847/0.823; oracle C/W 0.958/0.958
+k2 paired n=23: random C/W 1.572/1.627; oracle C/W 1.848/1.826
+k3 paired n=20: random C/W 2.260/2.425; oracle C/W 2.600/2.600
+k4 paired n=18: random C/W 2.927/3.287; oracle C/W 3.444/3.389
+k5 paired n=8: random C/W 4.190/4.634; oracle C/W 5.000/4.812
+k6 paired n=7: random C/W 4.869/5.755; oracle C/W 5.714/5.857
+
+COST AND PROVENANCE:
+New physical W_generation: 48 attempts, 661404 known tokens, 0 unknown-usage attempts
+New physical selection: 24 attempts, 330057 known tokens, 0 unknown-usage attempts
+New physical review: 48 attempts, 822426 known tokens, 0 unknown-usage attempts
+Logical costs include shared P0 for both arms, both continuation stages and D selection, including all attempts. Actual candidate counts and token use are reported; matched stage caps do not imply matched tokens. Model alias gpt-6.1-sol, low effort; backend version and model sampling seed unavailable.
+Raw outputs, source hashes and per-request freezes remain in runs/, C_REFERENCES.json, SOURCE_FREEZE.json, PROTOCOL.json and REVIEW_FREEZE.json. REQUEST_LEDGER.json indexes all 120 frozen calls and attempt costs. SELECTED_SETS.json contains exact delivered IDs; COSTS.json contains full logical cost phases; CAPACITY_CURVE.json contains task/review/k rows; AUDIT.json checks the finished run; GROUNDED_EXAMPLES.txt checks complete proposal and experiment fields for selected cases.
+PROTOCOL_AMENDMENT.json records a metadata-only compatibility addition after generation and selection, before any review call: rubric_sha256 duplicates the already-frozen RUBRIC.txt source hash. Rubric bytes, evaluator code, task data and gate did not change.
+No product change, extra review, relabeling, F07 repair or follow-up prompt tuning was performed. Root chooses the next research decision.
