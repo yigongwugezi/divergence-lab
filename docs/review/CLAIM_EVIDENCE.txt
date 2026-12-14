@@ -1,0 +1,36 @@
+Evidence-to-claim map for the selected paper route
+
+C1: Whole-program improvement and nominated-component contribution can have different signs in the studied programs.
+Evidence: component_cohort/ANALYSIS.json, AUTOMATIC_CREDIT_CASES.csv, OPERATOR_CREDIT_EXAMPLE.png
+Interpretation: An observed conditional contrast, not evidence that a parent-relative transfer-success method estimates the wrong quantity.
+Next decision: Compare the downstream choices made with each signal on the same candidates.
+
+C2: The fixed auditor produced 13 accepted, executable removals; every textual prediction said the component helps.
+Evidence: AUTOMATIC_CREDIT_ANALYSIS.json, SEMANTIC_REVIEW.txt
+Interpretation: The 11/13 sign matches equal the always-positive baseline. Eight TSP programs plus five existing-input numerical families; one auditing model.
+Next decision: Keep all failures and compare prediction discrimination on newly generated sources.
+
+C3: The original two-input pooled selector failed to transfer its two deletion choices.
+Evidence: component_cohort/ANALYSIS.json, component_cohort/COMPARISON.csv, SELECTION_FAILURE_ANALYSIS.json
+Interpretation: 0 wins, 6 ties, 2 losses by program mean at both runtime limits; unchanged-source replays do not remove the observed two losses.
+Next decision: The one corrective batch has been completed; preserve the primary results.
+
+C4: More training improved some choices, but runtime-specific removal was not uniformly better than ordinary refinement.
+Evidence: budget_transfer/FREEZE.json, budget_transfer/SELECT.json, budget_transfer/ANALYSIS.json, budget_transfer/DECISIONS.png
+Interpretation: Against equally trained refinement: 2/4/2 W/T/L at one second, 1/4/3 at five seconds. Reused known sources; independent new inputs.
+Next decision: Retain ordinary refinement and both selection rules in the next fixed cross-family batch.
+
+C5: Audit and refinement have measurable, unequal costs despite each receiving one logical request.
+Evidence: DECISION_COST_ANALYSIS.json, DECISION_COST.csv, budget_transfer/COST.json
+Interpretation: Known-token and runtime accounting; two refinement attempt usages are unknown. No cash-cost or equal-FLOP claim.
+Next decision: Evaluate credit as an action consuming resources in the full search budget.
+
+C6: The online residual policy result is explained by its quota-forced final calls in this run.
+Evidence: ONLINE_TRIAGE_ANALYSIS.json, ONLINE_GATE_AUDIT.json
+Interpretation: All 12 calls were forced; no learned-threshold trigger. The measured scores remain valid, the learned-adaptation interpretation does not.
+Next decision: Drop the learned-routing claim from the main paper.
+
+C7: Ordinary one-CPU search outperformed direct model proposals under the recorded waiting-time comparator.
+Evidence: LATENCY_CONTROL_ANALYSIS.json, ORDINARY_FRONTIER.csv
+Interpretation: 48 fixed numerical contexts, model 0/15/33 W/T/L. A latency alternative, not GPU-compute matching.
+Next decision: Focus on reusable generated algorithms rather than generating every numerical candidate with a model.

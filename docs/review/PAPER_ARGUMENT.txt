@@ -1,0 +1,74 @@
+PAPER ARGUMENT — completed pilot, not a submitted manuscript
+Working title: The Cost of Knowing What Helped in LLM Algorithm Design
+
+The central question
+A generated optimizer can improve its parent while a nominated operation inside it is unnecessary or detrimental. Does measuring that operation under the actual deployment budget lead to a better next decision than spending the same opportunity on ordinary refinement?
+
+Candidate abstract
+We study the gap between whole-program improvement, measured component contribution, and the value of using that measurement. A fixed auditor nominates one component and returns an exact removal patch. We execute the full and disabled programs under common runtime limits, choose a complete artifact using training inputs, and compare that choice with one additional ordinary refinement request. The pilot includes eight TSP programs from two generating backbones, twelve independently seeded test inputs, and a separate five-family numerical screen. All thirteen nominated interventions were syntactically accepted and inspected for removal fidelity. The auditor predicted a positive contribution in every case, so its label accuracy is identical to an always-positive baseline. The experiments below distinguish whether an intervention can run, what its measured effect is, and whether buying that information improves a held-out choice. They identify a concrete empirical research direction rather than establishing a new general-purpose search algorithm.
+In the primary TSP cohort, measurement-based removal loses on two programs and ties on six at both runtime limits. A frozen corrective batch triples training evaluations and reuses the same programs on six new test inputs. It improves removal decisions at one second, but relative to equally trained ordinary refinement obtains 2/4/2 program wins/ties/losses at one second and 1/4/3 at five seconds. These results motivate studying when component measurements pay for themselves, rather than assuming that more detailed credit automatically improves search.
+
+1. Operational quantity
+Let P be a parent, C a child, C-minus-a a declared component removal, and q the higher-is-better executed objective at input x and runtime T. Define G=q(C)-q(P), V=q(C)-q(C-minus-a), H=q(C-minus-a)-q(P). Then G=V+H. The identity and ablation are standard. The object of study is how their signals differ and which signal is useful for resource-constrained decisions. Reported percentage gains use each comparison baseline as denominator; they are not substituted into the raw-score identity.
+Removing code can change completed iterations and random-number consumption. V is a host-, input-, removal- and budget-conditional deployment contrast. It is not a fixed-iteration operator effect. Integer Manhattan-distance TSP provides exact objective values, while time-limited search still introduces execution variability.
+
+2. What distinguishes this study from its predecessors
+The closest comparison is component-aware automated algorithm design, especially PACE and Code Graph; see CORE_REFERENCES.bib and BASELINE_INTEGRATION_PLAN.txt. PACE explicitly targets conditional transfer success, so a difference from a same-host removal effect is not a logical refutation of its reward. Existing executed counterfactual methods also preclude claiming that ablation or runtime replay itself is new. The research opportunity is to quantify decision consequences and full measurement costs in generated numerical programs.
+A defensible empirical contribution would be a fixed set of generated programs, exact valid interventions, prospective input transfer, runtime-variation controls, and a matched ordinary-refinement alternative. A method contribution additionally requires a live-search advantage against the closest implemented credit rule at the same total resources. The current pilot is the former type of evidence.
+
+3. Primary protocol
+Four previously generated programs and four new draws are all included, with no winner filtering within this cohort. The generating backbones are gpt-6.1-sol and gpt-6-astra. The extra audit and refinement calls both use gpt-6.1-sol at low effort. Each sees the same source, explanation, parent and two training results; action instructions and output formats differ. Each alternative receives four training executions: two inputs at one and five seconds. One complete keep/remove/refine choice is fixed for both budgets before test evaluation.
+The twelve test coordinate draws use independent size/repetition seeds at 60, 90 and 120 cities. Six larger draws at 180/240 cities form a separately frozen extension. The generation instruction covered 30-90 cities; larger-size results are explicit range transfer. No test feedback edits a source or choice. Shared incumbent retention and output polishing apply to every arm; raw-retained scores and polishing time are also recorded.
+All eight ordinary refinements were generated and evaluated on training inputs. None was selected by the original rule, so their deployed test outcomes reuse the unchanged full-source records. Thus zero additional selected-refinement test executions is intentional exact reuse, not an unevaluated training arm. The corrective batch later selects some refinements using its broader training set.
+
+4. Main results
+Win/tie/loss counts below use complete programs as units: average the paired instance gains within each program first. Inputs and budgets are shared repeated measurements.
+1s: executed-removal selection vs full, W/T/L=0/6/2, mean=-0.091%, invalid artifact comparisons=0.
+1s: executed-removal selection vs ordinary refinement, W/T/L=0/6/2, mean=-0.091%.
+1s: four newly generated sources only, audit vs refinement W/T/L=0/3/1.
+1s: 2 of 34 positive whole-program pairs have a negative component contrast, among 96 valid paired measurements. These counts are correlated observations, not independent trials.
+5s: executed-removal selection vs full, W/T/L=0/6/2, mean=-0.064%, invalid artifact comparisons=0.
+5s: executed-removal selection vs ordinary refinement, W/T/L=0/6/2, mean=-0.064%.
+5s: four newly generated sources only, audit vs refinement W/T/L=0/3/1.
+5s: 3 of 32 positive whole-program pairs have a negative component contrast, among 96 valid paired measurements. These counts are correlated observations, not independent trials.
+Across the thirteen automated audits, 13 have complete valid measurements; 11 textual predictions match the sign of the aggregate measured effect. Every prediction is 'helps', so this does not demonstrate discriminating attribution ability.
+The auditor was asked to nominate the added component most plausibly explaining the program improvement. That nomination itself favors likely useful components. The all-positive predictions therefore describe this selected set; they are not evidence that the model generally cannot recognize harmful code. Prediction accuracy is not the main endpoint of the proposed decision-value study.
+The separate five-family existing-input screen: ordinary refinement vs full has W/T/L=0/4/1. The executed-removal selector retained full in all five families, giving zero decision gain. This comparison is retrospective with respect to the inputs and is not counted as another prospective benchmark.
+The unchanged-code control has 96 valid pairs and 92 exact retained-score ties out of 96 executions. Runtime variation remains visible even with fixed source, input and seed; per-artifact magnitude is in cohort_sham/ANALYSIS.json. No repeated score replaces the original.
+The separately frozen large-input extension has 204 valid executions out of 204. Its paired outcomes are in large_transfer/COMPARISON.csv and are reported apart from the primary twelve-input cohort.
+
+5. One completed corrective development batch
+The primary failures motivated one frozen change: use six independent training inputs and condition selection on the known runtime. All eight original sources, removals and refinements are reused without editing or further inference. Four policies are fixed before six new test inputs: the original selector, six-input pooled selection, six-input runtime-specific removal, and equally trained ordinary refinement. The last three share training data. The old selector is a historical lower-training-cost comparator.
+All 288 training and 174 test executions are valid. Each alternative now requires 96 training executions across the eight programs, versus 32 originally; the shared full-source context grows by the same factor. This is additional information and cost, not a free correction.
+Corrective 1s, old_global_gain: program W/T/L=0/6/2, mean=-0.034%.
+Corrective 1s, new_pooled_gain: program W/T/L=3/4/1, mean=0.184%.
+Corrective 1s, budget_removal_gain: program W/T/L=3/4/1, mean=0.184%.
+Corrective 1s, budget_refinement_gain: program W/T/L=1/7/0, mean=0.082%.
+Corrective 1s, removal_vs_refinement_gain: program W/T/L=2/4/2, mean=0.098%.
+Corrective 5s, old_global_gain: program W/T/L=0/6/2, mean=-0.184%.
+Corrective 5s, new_pooled_gain: program W/T/L=2/4/2, mean=0.007%.
+Corrective 5s, budget_removal_gain: program W/T/L=1/6/1, mean=-0.060%.
+Corrective 5s, budget_refinement_gain: program W/T/L=2/6/0, mean=0.142%.
+Corrective 5s, removal_vs_refinement_gain: program W/T/L=1/4/3, mean=-0.205%.
+At one second, pooled and runtime-specific removal make identical choices; the observed improvement therefore does not identify runtime conditioning as its cause. At five seconds, runtime-specific removal is weaker than pooled removal and ordinary refinement. The correction recovers a beneficial sol-1 removal and rejects the harmful astra-2 choice, but astra-1 still fails to transfer and ordinary refinement is better for astra-3. Measuring more precisely is not sufficient to guarantee useful selection on new inputs.
+These are prospective inputs for a development cohort of already known source programs. They are reported separately from the original primary cohort. No second correction, test-tuned threshold or new draw was added to turn these outcomes into wins.
+A post-result size breakdown helps locate the aggregate tradeoff. At one second on fresh 90/120-city inputs, within the training size range, removal and refinement gain 0.110% and 0.207% over full on average. On the two 180-city inputs, the respective means are 0.334% and -0.167%. This describes the fixed policy outcomes; it is not a new size-dependent selector. Raw-retained and commonly polished main aggregates are identical in this corrective batch.
+
+6. Cost of the next action
+Audits used 107,606 known tokens in 8 attempts; ordinary refinement used 121,842 known tokens in 10 attempts, with 2 unknown-usage attempts. Each action has eight logical requests. Actual attempts include recorded transport retries, not quality retries.
+The audit and ordinary-refinement alternatives each have 32 training executions. Full-source training is shared context and remains in the end-to-end ledger. The next-action comparison is not a claim of equal tokens, dollars, GPU FLOPs or latency. All known costs, null usage and invalid outcomes are preserved.
+
+7. Figure and table plan
+Figure 1: OPERATOR_CREDIT_EXAMPLE.png — two complete hosts on one input, illustrating opposite relocation effects. The example is selected by a declared lexical rule and is illustrative; the full paired table is authoritative.
+Figure 2: component_cohort/DECISIONS.png — the primary fixed choices versus another ordinary refinement, per program and runtime.
+Figure 3: budget_transfer/DECISIONS.png — all four corrective policies on fresh inputs, showing the budget-dependent tradeoff and the equally trained refinement alternative.
+Table 1: AUTOMATIC_CREDIT_CASES.csv and SEMANTIC_REVIEW.txt — intervention validity, nominated component, measured sign and text prediction.
+Table 2: DECISION_COST.csv — actual next-action model and execution costs alongside held-out gains.
+Table 3: large_transfer/COMPARISON.csv — explicit larger-size transfer; cohort_sham/COMPARISON.csv supplies the separate identical-source control.
+Supplement: public trajectory replay, ordinary-search budget frontiers, two-backbone R/N/E screening and the failed online learned-trigger interpretation. They explain route selection; they are not independent support for every component-credit claim.
+
+8. What would make the next paper convincing
+Run the single integrated three-family, two-backbone, 36-new-source milestone in NEXT_MILESTONE.txt. Keep the comparator and failures fixed. Then, if the decision gains justify it, put the measured signal into a live search and compare with ordinary refinement and the closest primitive-credit adapter under the same cumulative resources. The crucial result is useful subsequent decisions, not a higher number of attribution checks or a more elaborate framework.
+TMLR or the algorithm-design/empirical-evaluation area of GECCO fits an empirical treatment. A major general ML methods submission needs the additional closed-loop method evidence. The current study does not require every program to improve, and a repeatable lack of value from expensive credit is a legitimate empirical outcome.
+
+Evidence files are local and immutable at the request/execution layer. REPRODUCIBILITY.txt distinguishes rebuilding reports from rerunning untrusted code or generating new requests. The product Skill was not changed during this research sprint.
