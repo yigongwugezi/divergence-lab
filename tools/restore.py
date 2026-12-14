@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import io
+import os
 from pathlib import Path, PureWindowsPath
 from zipfile import ZipFile
 
@@ -28,6 +29,12 @@ def main():
         manifest = {row["path"]: row for row in rows}
     count = len(manifest)
     if args.extract:
+        if os.name == "nt":
+            full = str(args.extract.resolve())
+            if not full.startswith("\\\\?\\"):
+                full = ("\\\\?\\UNC\\" + full[2:] if full.startswith("\\\\")
+                        else "\\\\?\\" + full)
+            args.extract = Path(full)
         args.extract.mkdir(parents=True, exist_ok=False)
     for archive in archives:
         with ZipFile(archive) as z:
